@@ -72,7 +72,7 @@ func pathV3(parts ...string) (string, error) {
 	return "/" + strings.Join(escaped, "/"), nil
 }
 
-func callV3[T any](c *V3Client, ctx context.Context, parts []string, params any, binary bool) (*Response[T], error) {
+func callV3[T any](c *V3Client, ctx context.Context, parts []string, params any, binary bool, statuses ...int) (*Response[T], error) {
 	path, err := pathV3(parts...)
 	if err != nil {
 		return nil, err
@@ -81,7 +81,10 @@ func callV3[T any](c *V3Client, ctx context.Context, parts []string, params any,
 	if err != nil {
 		return nil, err
 	}
-	data, status, header, err := c.client.requestAt(ctx, baseURLV3, http.MethodGet, path, query, nil, binary, []int{http.StatusOK})
+	if len(statuses) == 0 {
+		statuses = []int{http.StatusOK}
+	}
+	data, status, header, err := c.client.requestAt(ctx, baseURLV3, http.MethodGet, path, query, nil, binary, statuses)
 	if err != nil {
 		return nil, err
 	}
@@ -145,8 +148,9 @@ type FinancialReportV3Params struct {
 }
 
 // Company demande la fiche minimale ; les collections sont explicitement optionnelles.
+// HTTP 206 conserve les données disponibles ; consulter Response.StatusCode.
 func (c *V3Client) Company(ctx context.Context, country, number string, params CompanyV3Params) (*Response[CompanyV3], error) {
-	return callV3[CompanyV3](c, ctx, []string{"entreprise", country, number}, params, false)
+	return callV3[CompanyV3](c, ctx, []string{"entreprise", country, number}, params, false, http.StatusOK, http.StatusPartialContent)
 }
 func (c *V3Client) Officers(ctx context.Context, country, number string, params OfficersV3Params) (*Response[PageV3[OfficerV3]], error) {
 	return callV3[PageV3[OfficerV3]](c, ctx, []string{"entreprise", country, number, "dirigeants"}, params, false)

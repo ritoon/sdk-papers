@@ -1,0 +1,526 @@
+{
+  "version": "3.0.1",
+  "source": "https://www.pappers.fr/api/documentation/v3#/",
+  "checked_on": "2026-12-04",
+  "description": "Référentiel des champs du rendu officiel entièrement déplié, pas un export OpenAPI. ? = nullable, [] = tableau. Contraintes métier et exemples exclus.",
+  "field_counts": {
+    "CompanyV3": 484,
+    "OfficersPageV3": 89,
+    "SearchCompaniesV3": 39
+  },
+  "models": {
+    "VATValidityV3": {
+      "statut": "string",
+      "date_verification": "string?"
+    },
+    "VATNumberV3": {
+      "numero": "string",
+      "validite": "VATValidityV3?"
+    },
+    "LegalFormV3": {
+      "code": "string?",
+      "libelle": "string?",
+      "code_iso_20275": "string?"
+    },
+    "PersonIdentityV3": {
+      "nom": "string?",
+      "nom_usage": "string?",
+      "prenoms": "[]string"
+    },
+    "LegalSituationV3": {
+      "code": "string?",
+      "libelle": "string?",
+      "code_pappers": "string?",
+      "libelle_pappers": "string?"
+    },
+    "PublicationV3": {
+      "categories": "[]string",
+      "date": "string?",
+      "source": "string?",
+      "contenu": "string?",
+      "id": "string?",
+      "url": "string?",
+      "langue": "string?",
+      "document_id": "string?"
+    },
+    "CollectiveProceedingV3": {
+      "code": "string?",
+      "libelle": "string?",
+      "date_debut": "string?",
+      "date_fin": "string?",
+      "publications": "[]PublicationV3"
+    },
+    "ActivityV3": {
+      "code": "string?",
+      "libelle": "string?",
+      "classification": "string?",
+      "domaine_activite": "string?",
+      "activite_principale": "boolean?"
+    },
+    "WorkforceV3": {
+      "valeur": "number?",
+      "code": "string?",
+      "min": "number?",
+      "max": "number?",
+      "date": "string?"
+    },
+    "CoordinatesV3": {
+      "latitude": "number",
+      "longitude": "number"
+    },
+    "AddressV3": {
+      "ligne_1": "string?",
+      "ligne_2": "string?",
+      "code_postal": "string?",
+      "ville": "string?",
+      "code_ville": "string?",
+      "departement": "string?",
+      "code_departement": "string?",
+      "region": "string?",
+      "code_region": "string?",
+      "pays": "string?",
+      "code_pays": "string?",
+      "coordonnees": "CoordinatesV3?"
+    },
+    "EstablishmentV3": {
+      "numero": "string?",
+      "nom": "string?",
+      "noms_secondaires": "[]string",
+      "sigle": "string?",
+      "activites_nace": "[]ActivityV3",
+      "activites": "[]ActivityV3",
+      "date_creation": "string?",
+      "statut": "string?",
+      "date_cessation": "string?",
+      "adresse": "AddressV3"
+    },
+    "AmountV3": {
+      "valeur": "number",
+      "devise": "string?"
+    },
+    "FinancialYearEndV3": {
+      "jour": "integer?",
+      "mois": "integer?",
+      "date_exceptionnelle": "string?"
+    },
+    "NationalityV3": {
+      "code": "string?",
+      "libelle": "string?"
+    },
+    "BirthplaceV3": {
+      "ville": "string?",
+      "code_ville": "string?",
+      "departement": "string?",
+      "code_departement": "string?",
+      "region": "string?",
+      "code_region": "string?",
+      "pays": "string?",
+      "code_pays": "string?"
+    },
+    "PersonV3": {
+      "nom": "string?",
+      "prenoms": "[]string",
+      "nom_usage": "string?",
+      "sexe": "string?",
+      "date_naissance": "string?",
+      "date_naissance_format": "string?",
+      "nationalites": "[]NationalityV3",
+      "lieu_naissance": "BirthplaceV3",
+      "adresse": "AddressV3"
+    },
+    "CompanyIdentityV3": {
+      "numero_entreprise": "string?",
+      "code_pays": "string?",
+      "nom_entreprise": "string?"
+    },
+    "OfficerFunctionV3": {
+      "code": "string?",
+      "libelle": "string?",
+      "date_debut": "string?",
+      "date_fin": "string?"
+    },
+    "SourceV3": {
+      "nom": "string?",
+      "url": "string?"
+    },
+    "SanctionV3": {
+      "autorite": "string?",
+      "pays": "string?",
+      "code_pays": "string?",
+      "statut": "string?",
+      "description": "string?",
+      "montant": "AmountV3?",
+      "date_debut": "string?",
+      "date_fin": "string?",
+      "sources": "[]SourceV3"
+    },
+    "SanctionsV3": {
+      "resultats": "[]SanctionV3",
+      "total": "integer"
+    },
+    "PEPFunctionV3": {
+      "libelle": "string?",
+      "date_debut": "string?",
+      "date_fin": "string?",
+      "pays": "string?",
+      "code_pays": "string?",
+      "statut": "string?",
+      "sources": "[]SourceV3"
+    },
+    "AssociatedFunctionV3": {
+      "libelle": "string"
+    },
+    "PEPRelationV3": {
+      "types_relation": "[]string",
+      "date_debut": "string?",
+      "date_fin": "string?"
+    },
+    "AssociatedPersonV3": {
+      "nom": "string?",
+      "prenoms": "[]string",
+      "nom_usage": "string?",
+      "date_naissance": "string?",
+      "fonctions": "[]AssociatedFunctionV3",
+      "relations": "[]PEPRelationV3"
+    },
+    "PoliticallyExposedPersonV3": {
+      "type": "string?",
+      "fonctions": "[]PEPFunctionV3",
+      "personnes_associees": "[]AssociatedPersonV3"
+    },
+    "OfficerV3": {
+      "nom": "string?",
+      "type_personne": "string?",
+      "personne_physique": "PersonV3?",
+      "personne_morale": "CompanyIdentityV3?",
+      "fonctions": "[]OfficerFunctionV3",
+      "statut": "string?",
+      "sanctions": "SanctionsV3?",
+      "personne_politiquement_exposee": "PoliticallyExposedPersonV3?"
+    },
+    "OfficersCollectionV3": {
+      "resultats": "[]OfficerV3",
+      "total": "integer"
+    },
+    "ShareOwnershipV3": {
+      "pourcentage_pleine_propriete": "number?",
+      "pourcentage_nue_propriete": "number?"
+    },
+    "VotingRightsV3": {
+      "pourcentage_pleine_propriete": "number?",
+      "pourcentage_nue_propriete": "number?",
+      "pourcentage_usufruit": "number?"
+    },
+    "BeneficialOwnerV3": {
+      "nom": "string?",
+      "prenoms": "[]string",
+      "nom_usage": "string?",
+      "statut": "string?",
+      "date_debut": "string?",
+      "date_fin": "string?",
+      "sexe": "string?",
+      "date_naissance": "string?",
+      "date_naissance_format": "string?",
+      "nationalites": "[]NationalityV3",
+      "lieu_naissance": "BirthplaceV3",
+      "adresse": "AddressV3",
+      "pourcentage_parts": "number?",
+      "pourcentage_droits_vote": "number?",
+      "details_parts_directes": "ShareOwnershipV3",
+      "details_parts_indirectes": "ShareOwnershipV3",
+      "details_droits_vote_directs": "VotingRightsV3",
+      "details_droits_vote_indirects": "VotingRightsV3"
+    },
+    "BeneficialOwnersV3": {
+      "resultats": "[]BeneficialOwnerV3",
+      "total": "integer"
+    },
+    "ShareDetailsV3": {
+      "pourcentage_pleine_propriete": "number?",
+      "pourcentage_nue_propriete": "number?",
+      "pourcentage_usufruit": "number?",
+      "nombre_pleine_propriete": "number?",
+      "nombre_nue_propriete": "number?",
+      "nombre_usufruit": "number?"
+    },
+    "ShareholderV3": {
+      "nom": "string?",
+      "type_personne": "string?",
+      "personne_physique": "PersonV3?",
+      "personne_morale": "CompanyIdentityV3?",
+      "pourcentage_parts": "number?",
+      "pourcentage_droits_vote": "number?",
+      "nombre_total_parts": "number?",
+      "details_parts": "ShareDetailsV3"
+    },
+    "ShareholdersV3": {
+      "resultats": "[]ShareholderV3",
+      "total": "integer"
+    },
+    "DocumentPartV3": {
+      "titre": "string?",
+      "description": "string?",
+      "date": "string?"
+    },
+    "DocumentV3": {
+      "type": "string?",
+      "type_pappers": "string?",
+      "date": "string?",
+      "titre": "string?",
+      "description": "string?",
+      "langue": "string?",
+      "document_id": "string?",
+      "type_mime": "string?",
+      "parties": "[]DocumentPartV3"
+    },
+    "DocumentsV3": {
+      "resultats": "[]DocumentV3",
+      "total": "integer"
+    },
+    "PublicationsV3": {
+      "resultats": "[]PublicationV3",
+      "total": "integer"
+    },
+    "EstablishmentsCollectionV3": {
+      "resultats": "[]EstablishmentV3",
+      "total": "integer"
+    },
+    "ManagedCompanyV3": {
+      "numero_entreprise": "string?",
+      "code_pays": "string?",
+      "nom_entreprise": "string?",
+      "statut": "string?",
+      "statut_dirigeant": "string?",
+      "fonctions": "[]OfficerFunctionV3"
+    },
+    "ManagedCompaniesV3": {
+      "resultats": "[]ManagedCompanyV3",
+      "total": "integer"
+    },
+    "LitigationPersonV3": {
+      "nom": "string?",
+      "prenoms": "[]string",
+      "nom_usage": "string?"
+    },
+    "LitigationPartyV3": {
+      "nom": "string?",
+      "type_personne": "string?",
+      "personne_physique": "LitigationPersonV3?",
+      "personne_morale": "CompanyIdentityV3?",
+      "position": "string?"
+    },
+    "LitigationV3": {
+      "id": "string?",
+      "juridiction": "string?",
+      "date_decision": "string?",
+      "date_debut_affaire": "string?",
+      "numero": "string?",
+      "dispositif": "string?",
+      "position": "string?",
+      "autres_parties": "[]LitigationPartyV3"
+    },
+    "LitigationsV3": {
+      "resultats": "[]LitigationV3",
+      "total": "integer"
+    },
+    "SubsidiaryV3": {
+      "numero_entreprise": "string?",
+      "nom_entreprise": "string?",
+      "pays": "string?",
+      "code_pays": "string?",
+      "pourcentage_parts": "number?",
+      "pourcentage_droits_vote": "number?",
+      "methode_integration": "string?"
+    },
+    "SubsidiariesV3": {
+      "resultats": "[]SubsidiaryV3",
+      "total": "integer"
+    },
+    "FinancialsV3": {
+      "chiffre_affaires": "number?",
+      "resultat_net": "number?",
+      "effectif": "number?",
+      "ebitda": "number?",
+      "resultat_exploitation": "number?",
+      "taux_croissance_chiffre_affaires": "number?",
+      "taux_marge_ebitda": "number?",
+      "taux_marge_exploitation": "number?",
+      "besoin_fonds_roulement": "number?",
+      "tresorerie": "number?",
+      "dettes_financieres": "number?",
+      "capitaux_propres": "number?"
+    },
+    "AccountDocumentV3": {
+      "date": "string?",
+      "description": "string?",
+      "langue": "string?",
+      "document_id": "string?",
+      "type_mime": "string?"
+    },
+    "AccountV3": {
+      "type_compte": "string?",
+      "date_debut_exercice": "string?",
+      "date_cloture_exercice": "string?",
+      "date_depot": "string?",
+      "devise": "string?",
+      "confidentialite": "string?",
+      "finances": "FinancialsV3?",
+      "documents": "[]AccountDocumentV3"
+    },
+    "AccountsV3": {
+      "resultats": "[]AccountV3",
+      "total": "integer"
+    },
+    "RegisterV3": {
+      "code": "string?",
+      "nom": "string?",
+      "acronyme": "string?",
+      "code_pays": "string?"
+    },
+    "RegistrationV3": {
+      "registre": "RegisterV3",
+      "numero_inscription": "string?",
+      "nom_inscription": "string?",
+      "date_inscription": "string?",
+      "date_radiation": "string?"
+    },
+    "EmailV3": {
+      "email": "string"
+    },
+    "PhoneV3": {
+      "numero": "string"
+    },
+    "WebsiteV3": {
+      "url": "string"
+    },
+    "ContactsV3": {
+      "emails": "[]EmailV3",
+      "telephones": "[]PhoneV3",
+      "sites_internet": "[]WebsiteV3",
+      "emails_recommandes": "[]EmailV3"
+    },
+    "ScoreV3": {
+      "risque": "string?",
+      "note": "number?",
+      "date_note": "string"
+    },
+    "ScoringV3": {
+      "financier_afdcc_v1": "ScoreV3?",
+      "financier_v1": "ScoreV3?",
+      "non_financier_v1": "ScoreV3?"
+    },
+    "CompanyV3": {
+      "numero_entreprise": "string?",
+      "euid": "string?",
+      "nif": "string?",
+      "code_pays": "string?",
+      "nom_entreprise": "string?",
+      "noms_secondaires": "[]string",
+      "sigle": "string?",
+      "numeros_tva": "[]VATNumberV3",
+      "forme_juridique": "LegalFormV3?",
+      "type_personne": "string?",
+      "details_personne_physique": "PersonIdentityV3?",
+      "situation_juridique": "LegalSituationV3?",
+      "procedures_collectives": "[]CollectiveProceedingV3?",
+      "activites_nace": "[]ActivityV3",
+      "activites": "[]ActivityV3",
+      "objet_social": "string?",
+      "date_creation": "string?",
+      "statut": "string?",
+      "date_cessation": "string?",
+      "effectif": "WorkforceV3?",
+      "siege": "EstablishmentV3?",
+      "capital_social": "AmountV3?",
+      "cloture_exercice": "FinancialYearEndV3?",
+      "dirigeants": "OfficersCollectionV3?",
+      "beneficiaires_effectifs": "BeneficialOwnersV3?",
+      "actionnaires": "ShareholdersV3?",
+      "sanctions": "SanctionsV3?",
+      "documents": "DocumentsV3?",
+      "publications": "PublicationsV3?",
+      "etablissements": "EstablishmentsCollectionV3?",
+      "entreprises_dirigees": "ManagedCompaniesV3?",
+      "contentieux_juridiques": "LitigationsV3?",
+      "filiales": "SubsidiariesV3?",
+      "comptes": "AccountsV3?",
+      "inscriptions_registre": "[]RegistrationV3?",
+      "contacts": "ContactsV3?",
+      "scoring": "ScoringV3?"
+    },
+    "SearchAddressV3": {
+      "code_postal": "string?",
+      "ville": "string?",
+      "code_ville": "string?",
+      "departement": "string?",
+      "code_departement": "string?",
+      "region": "string?",
+      "code_region": "string?",
+      "pays": "string?",
+      "code_pays": "string?"
+    },
+    "SearchEstablishmentV3": {
+      "numero": "string?",
+      "adresse": "SearchAddressV3"
+    },
+    "CompanySummaryV3": {
+      "numero_entreprise": "string?",
+      "code_pays": "string?",
+      "nom_entreprise": "string?",
+      "type_personne": "string?",
+      "forme_juridique": "LegalFormV3?",
+      "activites_nace": "[]ActivityV3",
+      "activites": "[]ActivityV3",
+      "date_creation": "string?",
+      "date_cessation": "string?",
+      "statut": "string?",
+      "siege": "SearchEstablishmentV3?"
+    },
+    "SearchCompaniesV3": {
+      "resultats": "[]CompanySummaryV3",
+      "total": "integer",
+      "page": "integer",
+      "curseur_suivant": "string?"
+    },
+    "SuggestionV3": {
+      "numero_entreprise": "string?",
+      "code_pays": "string?",
+      "nom_entreprise": "string?",
+      "type_personne": "string?",
+      "forme_juridique": "LegalFormV3?",
+      "activites_nace": "[]ActivityV3",
+      "activites": "[]ActivityV3",
+      "date_creation": "string?",
+      "date_cessation": "string?",
+      "statut": "string?",
+      "siege": "SearchEstablishmentV3?",
+      "mention": "string?"
+    },
+    "SuggestionsV3": {
+      "resultats": "[]SuggestionV3"
+    },
+    "OfficersPageV3": {
+      "resultats": "[]OfficerV3",
+      "page": "integer",
+      "par_page": "integer",
+      "total": "integer"
+    },
+    "EstablishmentsPageV3": {
+      "resultats": "[]EstablishmentV3",
+      "page": "integer",
+      "par_page": "integer",
+      "total": "integer"
+    },
+    "V3FieldError": {
+      "champ": "string",
+      "message": "string"
+    },
+    "V3Problem": {
+      "type": "string",
+      "titre": "string",
+      "statut": "integer",
+      "detail": "string",
+      "erreurs": "[]V3FieldError"
+    }
+  }
+}
