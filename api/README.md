@@ -123,3 +123,21 @@ doublons. Aucune signature non documentée n'est supposée.
 
 Les événements et leurs notifications sont typés. Les champs supplémentaires
 restent accessibles dans le corps d'entrée, conservé par l'application.
+
+## Référentiel de réponses V3 — 3.0.1
+
+`pappers-v3-response-models.json` est l'inventaire normalisé des champs lus le
+4 décembre 2026 dans la [documentation interactive V3](https://www.pappers.fr/api/documentation/v3#/),
+avec tous les objets imbriqués dépliés. Ce n'est pas l'export OpenAPI fournisseur,
+qui renvoie HTTP 403. Les suffixes `?` indiquent la nullabilité documentée et
+`[]` les tableaux ; contraintes métier, énumérations et exemples sont exclus.
+
+```sh
+python3 scripts/generate-v3-types.py
+gofmt -w v3_types.go
+```
+
+Les tests de `v3_models_test.go` contrôlent tous les champs, les types imbriqués
+et leur décodage. Les fixtures sont synthétiques. La CI vérifie aussi la
+reproductibilité du code généré. Les adaptations de compatibilité des premiers
+DTO V3 sont explicites dans le générateur et la page de conformité.

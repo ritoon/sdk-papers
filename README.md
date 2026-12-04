@@ -8,7 +8,7 @@ Sans dépendance hors bibliothèque standard (`testify` uniquement pour les test
 
 Le client historique `New` utilise Pappers V2. Le nouveau `NewV3` donne accès
 aux 14 routes Pappers V3 (référence 3.0.1), avec des DTO distincts et une
-projection partielle des enrichissements. Voir la
+couverture typée complète des enrichissements documentés. Voir la
 [page de conformité et de migration V3](docs/conformite-pappers-v3.md).
 Le tag `v1.0.2` conserve l'état du SDK avant l'ajout V3.
 

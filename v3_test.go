@@ -63,7 +63,7 @@ func TestV3QueriesAndPagination(t *testing.T) {
 	require.NoError(t, err)
 	require.NotNil(t, company.Body.Dirigeants)
 	require.Empty(t, company.Body.Dirigeants.Resultats)
-	require.Contains(t, string(company.Body.Comptes), "123.5")
+	require.Equal(t, 123.5, *company.Body.Comptes.Resultats[0].Finances.ChiffreAffaires)
 	wantPath, wantQuery, raw = "/v3/entreprise/FR/001234567/dirigeants", url.Values{"page": {"2"}, "par_page": {"1"}, "champs_supplementaires": {"sanctions,personne_politiquement_exposee"}}, `{"resultats":[{"nom":"Personne fictive","personne_physique":{"prenoms":["Test"]},"fonctions":[{"libelle":"Président"}]}],"page":2,"par_page":1,"total":3}`
 	officers, err := c.Officers(ctx, "FR", "001234567", OfficersV3Params{Page: Pointer(int64(2)), ParPage: Pointer(int64(1)), ChampsSupplementaires: []string{"sanctions", "personne_politiquement_exposee"}})
 	require.NoError(t, err)
