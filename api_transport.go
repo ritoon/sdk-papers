@@ -12,8 +12,8 @@ import (
 )
 
 // Response conserve le statut HTTP (notamment 206), les en-têtes et le corps décodé.
-// Body contient tous les champs décrits par le contrat ; RawBody conserve aussi
-// les éventuelles extensions du fournisseur. Ne pas journaliser ces données.
+// Body contient la projection typée ; RawBody conserve le corps complet,
+// y compris les extensions du fournisseur. Ne pas journaliser ces données.
 type Response[T any] struct {
 	StatusCode int
 	Header     map[string][]string
@@ -42,6 +42,17 @@ func queryValues(params any) (url.Values, error) {
 			if len(tag) > 1 {
 				return nil, errors.New("paramètre Papers obligatoire : " + tag[0])
 			}
+			continue
+		}
+		if field.Kind() == reflect.Slice {
+			items := field.Interface().([]string)
+			if len(items) == 0 {
+				if len(tag) > 1 {
+					return nil, errors.New("paramètre Papers obligatoire : " + tag[0])
+				}
+				continue
+			}
+			values.Set(tag[0], strings.Join(items, ","))
 			continue
 		}
 		values.Set(tag[0], fmt.Sprint(field.Elem().Interface()))

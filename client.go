@@ -195,12 +195,16 @@ func (c *Client) get(parent context.Context, path string, query url.Values, resu
 }
 
 func (c *Client) request(parent context.Context, method, path string, query url.Values, payload []byte, binary bool, statuses []int) ([]byte, int, http.Header, error) {
+	return c.requestAt(parent, baseURL, method, path, query, payload, binary, statuses)
+}
+
+func (c *Client) requestAt(parent context.Context, base, method, path string, query url.Values, payload []byte, binary bool, statuses []int) ([]byte, int, http.Header, error) {
 	if c.token == "" {
 		return nil, 0, nil, errors.New("Papers non configuré")
 	}
 	ctx, cancel := context.WithTimeout(parent, 25*time.Second)
 	defer cancel()
-	u := baseURL + path
+	u := base + path
 	if len(query) > 0 {
 		u += "?" + query.Encode()
 	}
@@ -235,7 +239,7 @@ func (c *Client) request(parent context.Context, method, path string, query url.
 			break
 		}
 	}
-	if !accepted {
+	if !accepted && base == baseURL {
 		return nil, 0, nil, &APIError{StatusCode: res.StatusCode}
 	}
 	data, err := io.ReadAll(io.LimitReader(res.Body, maxResponse+1))
@@ -247,6 +251,12 @@ func (c *Client) request(parent context.Context, method, path string, query url.
 	}
 	if len(data) > maxResponse {
 		return nil, 0, nil, errors.New("réponse Papers trop volumineuse")
+	}
+	if !accepted {
+		var problem V3Problem
+		// A malformed problem body must not hide the HTTP status.
+		_ = json.Unmarshal(data, &problem)
+		return nil, 0, nil, &V3APIError{status: res.StatusCode, problem: problem}
 	}
 	return data, res.StatusCode, res.Header.Clone(), nil
 }
