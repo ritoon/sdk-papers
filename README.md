@@ -6,11 +6,28 @@ suivi des crédits.
 
 Sans dépendance hors bibliothèque standard (`testify` uniquement pour les tests).
 
+Le client historique `New` utilise Pappers V2. Le nouveau `NewV3` donne accès
+aux 14 routes Pappers V3 (référence 3.0.1), avec des DTO distincts et une
+projection partielle des enrichissements. Voir la
+[page de conformité et de migration V3](docs/conformite-pappers-v3.md).
+Le tag `v1.0.2` conserve l'état du SDK avant l'ajout V3.
+
 ```bash
 go get github.com/ritoon/sdk-papers
 ```
 
 ## Démarrage
+
+Pour Pappers V3 :
+
+```go
+client := papers.NewV3(os.Getenv("PAPPERS_API_TOKEN"))
+result, err := client.Company(ctx, "FR", "001234567", papers.CompanyV3Params{})
+// Vérifier err avant de lire result.Body.NumeroEntreprise ou result.Body.Siege.
+// Les collections/enrichissements sont demandés explicitement dans les paramètres.
+```
+
+Le démarrage historique V2 reste disponible, notamment pour le suivi des crédits :
 
 ```go
 package main
